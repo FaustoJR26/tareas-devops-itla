@@ -6,7 +6,7 @@
 <table class="datos">
 <tr><th>Profesor</th><td>Michael Grullon</td></tr>
 <tr><th>Integrantes</th><td>Fausto Jr. Silverio — 2025-1192<br/>Adael Pineda — 2025-1127<br/>Kelvin Garcia Vargas — 2024-1606<br/>Florianni Eckeila Moreno Castillo — 2025-2014</td></tr>
-<tr><th>Repositorio</th><td>https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO</td></tr>
+<tr><th>Repositorio</th><td>https://github.com/FaustoJR26/tareas-devops-itla</td></tr>
 <tr><th>Fecha de entrega</th><td>Sábado 5 de diciembre de 2026</td></tr>
 </table>
 </div>
@@ -274,7 +274,7 @@ Las siguientes capturas solo se pueden tomar después de subir el repositorio a 
 # Anexo B. Cómo reproducir
 
 ```bash
-git clone https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO.git && cd COMPLETAR_REPO
+git clone https://github.com/FaustoJR26/tareas-devops-itla.git && cd tareas-devops-itla
 npm ci && npm run lint && npm test
 docker compose up -d --build && ./scripts/smoke-test.sh
 # App http://localhost:3000 · Prometheus http://localhost:9090 · Grafana http://localhost:3001

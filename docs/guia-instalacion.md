@@ -17,8 +17,8 @@ Hardware recomendado para el stack completo: 4 GB de RAM libres y ~3 GB de disco
 
 ## 2. Obtener el código
 ```bash
-git clone https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO.git
-cd COMPLETAR_REPO
+git clone https://github.com/FaustoJR26/tareas-devops-itla.git
+cd tareas-devops-itla
 ```
 
 ## 3. Instalación local (sin Docker)
@@ -63,8 +63,8 @@ docker compose ps                 # todos "Up"; la app "(healthy)"
 
 ### 4.3 Usar la imagen publicada por el pipeline
 ```bash
-docker pull ghcr.io/COMPLETAR_USUARIO/COMPLETAR_REPO:latest
-APP_IMAGE=ghcr.io/COMPLETAR_USUARIO/COMPLETAR_REPO:latest docker compose up -d --no-build
+docker pull ghcr.io/FaustoJR26/tareas-devops-itla:latest
+APP_IMAGE=ghcr.io/FaustoJR26/tareas-devops-itla:latest docker compose up -d --no-build
 ```
 
 ### 4.4 Detener

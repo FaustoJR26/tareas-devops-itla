@@ -1,7 +1,7 @@
 # Tareas DevOps — Práctica Final (Electiva 1, ITLA)
 
-[![CI/CD](https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO/actions/workflows/ci.yml)
-[![CI develop](https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO/actions/workflows/ci.yml?query=branch%3Adevelop)
+[![CI/CD](https://github.com/FaustoJR26/tareas-devops-itla/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FaustoJR26/tareas-devops-itla/actions/workflows/ci.yml)
+[![CI develop](https://github.com/FaustoJR26/tareas-devops-itla/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/FaustoJR26/tareas-devops-itla/actions/workflows/ci.yml?query=branch%3Adevelop)
 ![Node.js 22](https://img.shields.io/badge/node-22_LTS-339933?logo=node.js)
 ![Cobertura](https://img.shields.io/badge/cobertura-%E2%89%A580%25-brightgreen)
 ![Docker](https://img.shields.io/badge/docker-multi--stage-2496ED?logo=docker)
@@ -15,8 +15,8 @@ Aplicación web de **gestión de tareas** (API REST + frontend) usada como caso 
 | **Materia** | Electiva 1 |
 | **Profesor** | Michael Grullon |
 | **Integrantes** | Fausto Jr. Silverio (2025-1192) · Adael Pineda (2025-1127) · Kelvin Garcia Vargas (2024-1606) · Florianni Eckeila Moreno Castillo (2025-2014) |
-| **Repositorio** | `https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO` |
-| **Imagen Docker** | `ghcr.io/COMPLETAR_USUARIO/COMPLETAR_REPO:latest` |
+| **Repositorio** | `https://github.com/FaustoJR26/tareas-devops-itla` |
+| **Imagen Docker** | `ghcr.io/FaustoJR26/tareas-devops-itla:latest` |
 
 ---
 
@@ -151,8 +151,8 @@ Detalle de cada job en [docs/pipeline.md](docs/pipeline.md).
 
 ### Opción A — Stack completo con Docker (recomendado)
 ```bash
-git clone https://github.com/COMPLETAR_USUARIO/COMPLETAR_REPO.git
-cd COMPLETAR_REPO
+git clone https://github.com/FaustoJR26/tareas-devops-itla.git
+cd tareas-devops-itla
 docker compose up -d --build
 ```
 
@@ -174,7 +174,7 @@ npm start          # http://localhost:3000  (BD en ./data/tareas.db)
 
 ### Opción C — Usar la imagen publicada en ghcr.io
 ```bash
-docker run -d -p 3000:3000 -v tareas-data:/app/data ghcr.io/COMPLETAR_USUARIO/COMPLETAR_REPO:latest
+docker run -d -p 3000:3000 -v tareas-data:/app/data ghcr.io/FaustoJR26/tareas-devops-itla:latest
 ```
 
 ## Cómo probar
