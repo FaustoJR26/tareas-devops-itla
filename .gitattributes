@@ -1,0 +1,6 @@
+# Force LF so shell scripts work inside Linux containers / runners
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.pdf binary
+*.pptx binary
