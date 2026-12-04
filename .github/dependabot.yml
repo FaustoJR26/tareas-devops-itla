@@ -1,0 +1,19 @@
+# Weekly dependency updates (npm, GitHub Actions and Docker base image).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    target-branch: develop
+    commit-message: { prefix: "chore(deps)" }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    target-branch: develop
+    commit-message: { prefix: "ci" }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    target-branch: develop
+    commit-message: { prefix: "chore(docker)" }
