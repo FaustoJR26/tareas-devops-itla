@@ -63,8 +63,8 @@ docker compose ps                 # todos "Up"; la app "(healthy)"
 
 ### 4.3 Usar la imagen publicada por el pipeline
 ```bash
-docker pull ghcr.io/FaustoJR26/tareas-devops-itla:latest
-APP_IMAGE=ghcr.io/FaustoJR26/tareas-devops-itla:latest docker compose up -d --no-build
+docker pull ghcr.io/faustojr26/tareas-devops-itla:latest
+APP_IMAGE=ghcr.io/faustojr26/tareas-devops-itla:latest docker compose up -d --no-build
 ```
 
 ### 4.4 Detener

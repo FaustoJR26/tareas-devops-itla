@@ -2,7 +2,7 @@
 
 Guía para operar **Tareas DevOps** en el día a día: desplegar, revertir, observar, responder a alertas y respaldar la base de datos.
 
-> Convenciones: `IMAGEN=ghcr.io/FaustoJR26/tareas-devops-itla`. Los comandos se ejecutan desde la raíz del repositorio (Linux, macOS, WSL o Git Bash).
+> Convenciones: `IMAGEN=ghcr.io/faustojr26/tareas-devops-itla`. Los comandos se ejecutan desde la raíz del repositorio (Linux, macOS, WSL o Git Bash).
 
 ## 1. Despliegue
 

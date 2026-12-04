@@ -16,7 +16,7 @@ Aplicación web de **gestión de tareas** (API REST + frontend) usada como caso 
 | **Profesor** | Michael Grullon |
 | **Integrantes** | Fausto Jr. Silverio (2025-1192) · Adael Pineda (2025-1127) · Kelvin Garcia Vargas (2024-1606) · Florianni Eckeila Moreno Castillo (2025-2014) |
 | **Repositorio** | `https://github.com/FaustoJR26/tareas-devops-itla` |
-| **Imagen Docker** | `ghcr.io/FaustoJR26/tareas-devops-itla:latest` |
+| **Imagen Docker** | `ghcr.io/faustojr26/tareas-devops-itla:latest` |
 
 ---
 
@@ -174,7 +174,7 @@ npm start          # http://localhost:3000  (BD en ./data/tareas.db)
 
 ### Opción C — Usar la imagen publicada en ghcr.io
 ```bash
-docker run -d -p 3000:3000 -v tareas-data:/app/data ghcr.io/FaustoJR26/tareas-devops-itla:latest
+docker run -d -p 3000:3000 -v tareas-data:/app/data ghcr.io/faustojr26/tareas-devops-itla:latest
 ```
 
 ## Cómo probar
