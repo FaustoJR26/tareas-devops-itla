@@ -1,0 +1,53 @@
+# Versioned alert rules. Validate with: promtool check rules alerts.yml
+groups:
+  - name: tareas-api
+    rules:
+      - alert: AppCaida
+        expr: up{job="tareas-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "La API de tareas está caída"
+          description: "Prometheus no puede obtener métricas de {{ $labels.instance }} desde hace más de 1 minuto."
+          runbook: "docs/manual-operaciones.md#alerta-appcaida"
+
+      - alert: TasaErroresAlta
+        # Percentage of 5xx responses over all requests in the last 5 minutes.
+        expr: |
+          (
+            sum(rate(http_requests_total{job="tareas-api",status_code=~"5.."}[5m]))
+            /
+            sum(rate(http_requests_total{job="tareas-api"}[5m]))
+          ) * 100 > 5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Tasa de errores 5xx alta"
+          description: "{{ printf \"%.1f\" $value }}% de las peticiones fallan con 5xx (umbral 5 %)."
+          runbook: "docs/manual-operaciones.md#alerta-tasaerroresalta"
+
+      - alert: LatenciaAlta
+        # p95 latency above 500 ms.
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{job="tareas-api"}[5m]))
+          ) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia p95 alta"
+          description: "La latencia p95 es {{ printf \"%.2f\" $value }} s (umbral 0.5 s)."
+          runbook: "docs/manual-operaciones.md#alerta-latenciaalta"
+
+      - alert: MemoriaAlta
+        expr: process_resident_memory_bytes{job="tareas-api"} > 256 * 1024 * 1024
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso de memoria alto"
+          description: "La app usa {{ $value | humanize1024 }}B de memoria residente (umbral 256 MiB)."
+          runbook: "docs/manual-operaciones.md#alerta-memoriaalta"

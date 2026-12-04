@@ -1,0 +1,104 @@
+# Full local stack: app + Prometheus (metrics/alerts) + Grafana (dashboards)
+# + Loki (log storage) + Grafana Alloy (log collector, successor of Promtail).
+name: tareas-devops
+
+services:
+  app:
+    # In CI/CD the image published to ghcr.io is used (APP_IMAGE); locally it is built.
+    image: ${APP_IMAGE:-tareas-devops-itla:local}
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-local}
+    container_name: tareas-app
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      DB_PATH: /app/data/tareas.db
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      ENABLE_CHAOS: ${ENABLE_CHAOS:-false}
+    volumes:
+      - app-data:/app/data          # SQLite persistence
+    labels:
+      logging: "alloy"              # Alloy only collects logs from labelled containers
+    networks: [observability]
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    container_name: tareas-prometheus
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --web.enable-lifecycle
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      app:
+        condition: service_healthy
+    networks: [observability]
+
+  loki:
+    image: grafana/loki:3.7.11
+    container_name: tareas-loki
+    restart: unless-stopped
+    command: -config.file=/etc/loki/loki-config.yml
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./monitoring/loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+      - loki-data:/loki
+    networks: [observability]
+
+  alloy:
+    image: grafana/alloy:v1.22.0
+    container_name: tareas-alloy
+    restart: unless-stopped
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    ports:
+      - "12345:12345"
+    volumes:
+      - ./monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro   # read container logs via Docker API
+    depends_on: [loki]
+    networks: [observability]
+
+  grafana:
+    image: grafana/grafana:12.4.16
+    container_name: tareas-grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      # Read-only anonymous access, OFF by default (only for kiosk screens / screenshots).
+      GF_AUTH_ANONYMOUS_ENABLED: ${GRAFANA_ANONYMOUS:-false}
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/tareas-dashboard.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on: [prometheus, loki]
+    networks: [observability]
+
+volumes:
+  app-data:
+  prometheus-data:
+  loki-data:
+  grafana-data:
+
+networks:
+  observability:
