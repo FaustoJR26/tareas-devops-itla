@@ -259,7 +259,7 @@ jobs:
       - name: Desplegar el stack completo con docker compose
         run: docker compose up -d --no-build
       - name: Smoke test (health, CRUD, métricas, Prometheus y alertas)
-        run: ./scripts/smoke-test.sh http://localhost:3000 http://localhost:9090
+        run: bash ./scripts/smoke-test.sh http://localhost:3000 http://localhost:9090
       - name: Disparar deploy en Render (opcional, solo si existe el secreto)
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
