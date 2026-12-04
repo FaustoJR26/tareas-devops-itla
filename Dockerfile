@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # ---------- Stage 1: install production dependencies (native build tools available) ----------
-FROM node:22-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 # Toolchain only in this stage, in case better-sqlite3 has no prebuilt binary for the platform.
 RUN apk add --no-cache python3 make g++
@@ -9,7 +9,7 @@ RUN npm ci --omit=dev --ignore-scripts=false \
  && npm cache clean --force
 
 # ---------- Stage 2: final runtime image (small, non-root) ----------
-FROM node:22-alpine AS runtime
+FROM node:26-alpine AS runtime
 LABEL org.opencontainers.image.title="tareas-devops-itla" \
       org.opencontainers.image.description="API de tareas - Práctica Final DevOps ITLA" \
       org.opencontainers.image.licenses="MIT"
