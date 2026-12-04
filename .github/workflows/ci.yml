@@ -54,7 +54,7 @@ jobs:
         run: npm run test:unit -- --ci
       - name: Publicar resultados JUnit
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: junit-unit
           path: reports/junit.xml
@@ -85,7 +85,7 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Subir reporte de cobertura (artifact)
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: |
@@ -112,7 +112,7 @@ jobs:
       - name: ESLint con reglas de seguridad (reporte JSON)
         if: always()
         run: npx eslint . -f json -o eslint-report.json || true
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: eslint-report
@@ -187,7 +187,7 @@ jobs:
           ignore-unfixed: true
           exit-code: '1'
           skip-setup-trivy: true
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: trivy-report
