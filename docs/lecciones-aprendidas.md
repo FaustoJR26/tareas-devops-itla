@@ -21,6 +21,7 @@ Problemas **reales** que aparecieron mientras construimos y probamos el proyecto
 | 13 | Capturas de Grafana salían vacías | Evidencias | Revisión de la imagen | Navegador automatizado que espera a los paneles |
 | 14 | Las alertas siguen en *firing* un rato después de la causa | Alertas | Simulacro de `AppCaida` | Documentarlo en el runbook |
 | 15 | `actionlint` reportó una variable sin usar (SC2034) | CI | `actionlint` con shellcheck | Renombrar a `_` |
+| 16 | Los scripts `.sh` se versionaban sin permiso de ejecución | Git / CI | `git ls-files -s` mostraba modo `100644` | `git update-index --chmod=+x` y `bash ./script.sh` en el workflow |
 
 ## Detalle
 
@@ -92,6 +93,11 @@ Problemas **reales** que aparecieron mientras construimos y probamos el proyecto
 - **Desafío:** `actionlint` (con shellcheck integrado) reportó `SC2034: i appears unused` en un bucle de espera del workflow.
 - **Solución:** usar `_` como variable del bucle. Resultado final de `actionlint`: sin errores.
 - **Lección:** validar el YAML localmente evita gastar ejecuciones del pipeline en errores de sintaxis.
+
+### 16. Scripts sin permiso de ejecución
+- **Desafío:** en Windows, Git no registra el bit de ejecución (`core.filemode=false`), así que los scripts quedaron con modo `100644`. En el runner Linux, `./scripts/smoke-test.sh` habría fallado con *Permission denied* en el job de despliegue, y solo lo habríamos descubierto con el pipeline en rojo.
+- **Solución:** `git update-index --chmod=+x scripts/*.sh` (modo `100755`) y, como defensa adicional, invocar el script con `bash ./scripts/smoke-test.sh` en el workflow.
+- **Lección:** revisar cómo queda el repositorio “visto desde Linux” (`git ls-files -s`) cuando el equipo trabaja en Windows.
 
 ## Qué haríamos diferente
 - Fijar todas las acciones de terceros por **SHA de commit** desde el principio.
