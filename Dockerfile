@@ -22,8 +22,15 @@ COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --chown=node:node package.json ./
 COPY --chown=node:node src ./src
 COPY --chown=node:node public ./public
-# Data folder for SQLite, mounted as a Docker volume.
-RUN mkdir -p /app/data && chown node:node /app/data
+# Patch Alpine packages and drop the package managers bundled with the base image:
+# the app runs with plain `node`, and the npm shipped in node:22-alpine carries
+# CRITICAL/HIGH CVEs (cross-spawn, tar...) that Trivy blocks.
+# Then create the data folder for SQLite, mounted as a Docker volume.
+RUN apk upgrade --no-cache \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+           /opt/yarn* /usr/local/bin/yarn /usr/local/bin/yarnpkg \
+ && mkdir -p /app/data && chown node:node /app/data
 VOLUME ["/app/data"]
 USER node
 EXPOSE 3000

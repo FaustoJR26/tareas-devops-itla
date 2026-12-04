@@ -252,7 +252,7 @@ Reglas en `monitoring/prometheus/alerts.yml`, validadas con `promtool check conf
 5. Los logs estructurados aceleran el diagnóstico: encontramos en minutos un bug real del script de restauración (BD de solo lectura en Git Bash) y una etiqueta de ruta incorrecta en errores.
 6. Para probar una alerta hay que entender su fórmula: el primer simulacro de latencia no alcanzaba el p95.
 
-El detalle de los 16 problemas encontrados está en `docs/lecciones-aprendidas.md`.
+El detalle de los 17 problemas encontrados está en `docs/lecciones-aprendidas.md`.
 
 # 11. Conclusiones
 

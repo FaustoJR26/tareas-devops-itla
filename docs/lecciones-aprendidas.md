@@ -99,6 +99,11 @@ Problemas **reales** que aparecieron mientras construimos y probamos el proyecto
 - **Solución:** `git update-index --chmod=+x scripts/*.sh` (modo `100755`) y, como defensa adicional, invocar el script con `bash ./scripts/smoke-test.sh` en el workflow.
 - **Lección:** revisar cómo queda el repositorio “visto desde Linux” (`git ls-files -s`) cuando el equipo trabaja en Windows.
 
+### 17. Trivy bloqueó la primera ejecución en GitHub
+- **Desafío:** en la primera ejecución real del pipeline, el job **5. Build** falló en el paso de Trivy. Encontró una vulnerabilidad **CRITICAL** (`cross-spawn`) y varias HIGH (`tar`, `pacote`, `brace-expansion`…). Ninguna era de nuestro código ni de nuestras dependencias: todas venían del **npm que trae la imagen base `node:22-alpine`**, más algunas HIGH de paquetes Alpine (busybox, openssl) con versión corregida disponible.
+- **Solución:** en la etapa final del Dockerfile, `apk upgrade --no-cache` y eliminar npm, npx, corepack y yarn, porque el contenedor arranca con `node src/server.js` y nunca usa npm. Lo verificamos localmente con la misma versión de Trivy (v0.69.3): 0 vulnerabilidades CRITICAL/HIGH corregibles. El smoke test, el usuario no root y el backup siguieron funcionando.
+- **Lección:** el control de seguridad funcionó como debía: impidió publicar una imagen vulnerable. Además, la imagen base también es código de terceros: hay que quitarle todo lo que la aplicación no necesita en ejecución.
+
 ## Qué haríamos diferente
 - Fijar todas las acciones de terceros por **SHA de commit** desde el principio.
 - Agregar **Alertmanager** para enviar las alertas a correo/Discord en lugar de solo verlas en Prometheus/Grafana.
