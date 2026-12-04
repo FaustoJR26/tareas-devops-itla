@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tareas DevOps — ITLA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Gestor de tareas</h1>
+    <p class="sub">Práctica Final DevOps · Electiva 1 · ITLA</p>
+    <span id="estado" class="badge">verificando…</span>
+  </header>
+
+  <main>
+    <form id="form-tarea" autocomplete="off">
+      <input id="titulo" name="titulo" placeholder="Título de la tarea" maxlength="120" required>
+      <input id="descripcion" name="descripcion" placeholder="Descripción (opcional)" maxlength="1000">
+      <button type="submit">Agregar</button>
+    </form>
+    <p id="mensaje" role="status" aria-live="polite"></p>
+
+    <nav class="filtros" aria-label="Filtros">
+      <button type="button" data-filtro="" class="activo">Todas</button>
+      <button type="button" data-filtro="false">Pendientes</button>
+      <button type="button" data-filtro="true">Completadas</button>
+    </nav>
+
+    <ul id="lista"></ul>
+    <p id="resumen" class="resumen"></p>
+  </main>
+
+  <footer>
+    <a href="/health" target="_blank" rel="noopener">/health</a> ·
+    <a href="/metrics" target="_blank" rel="noopener">/metrics</a>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
